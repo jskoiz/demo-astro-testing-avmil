@@ -1,17 +1,175 @@
 ---
+import Layout from '../layouts/Layout.astro';
 
+const year = new Date().getFullYear();
+const services = [
+  { title: 'Brand Systems', desc: 'Identity, typography, tone. A kit you can scale.' },
+  { title: 'Web Experiences', desc: 'Astro-first builds that ship fast and feel premium.' },
+  { title: 'Motion + 3D', desc: 'Micro-interactions and depth without the bloat.' },
+  { title: 'Launch Design', desc: 'Landing pages, decks, and visuals that convert.' },
+];
+
+const work = [
+  { name: 'Arcadia Fintech', tag: 'Design system + marketing site' },
+  { name: 'Northwind Studio', tag: 'Rebrand + product UI refresh' },
+  { name: 'Nimbus Health', tag: 'Webflow-to-Astro migration' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Aurum — Design Agency">
+  <main class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-grid opacity-40"></div>
+    <div class="pointer-events-none absolute -top-48 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-fuchsia-500/30 via-indigo-500/20 to-cyan-500/20 blur-3xl"></div>
+
+    <header class="relative mx-auto max-w-6xl px-6 pt-10">
+      <nav class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-fuchsia-500 to-indigo-500"></div>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold tracking-wide">Aurum</div>
+            <div class="text-xs text-slate-300">Design & engineering</div>
+          </div>
+        </div>
+        <div class="hidden items-center gap-6 text-sm text-slate-200 md:flex">
+          <a href="#work" class="hover:text-white">Work</a>
+          <a href="#services" class="hover:text-white">Services</a>
+          <a href="#process" class="hover:text-white">Process</a>
+          <a href="#contact" class="hover:text-white">Contact</a>
+        </div>
+        <a href="#contact" class="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-slate-100">Get a quote</a>
+      </nav>
+
+      <section class="mt-16 grid gap-10 md:grid-cols-2 md:items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Booking Q2 — 2 spots left
+          </p>
+          <h1 class="mt-5 text-balance text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            Modern brands, shipped like software.
+          </h1>
+          <p class="mt-5 text-pretty text-lg text-slate-300">
+            Aurum is a fake (but extremely opinionated) design agency that blends identity, web, and motion.
+            We build landing pages that feel expensive and load instantly.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#work" class="rounded-xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:opacity-90">See work</a>
+            <a href="#process" class="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 hover:bg-white/10">How we work</a>
+          </div>
+          <div class="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+            <div>
+              <div class="text-2xl font-semibold">7–14d</div>
+              <div class="text-xs text-slate-300">Typical turnaround</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold">0.9s</div>
+              <div class="text-xs text-slate-300">LCP target</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold">A+</div>
+              <div class="text-xs text-slate-300">Design QA score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-tr from-white/10 to-white/0 blur-2xl"></div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-slate-200">Project estimator</div>
+              <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">demo</div>
+            </div>
+            <div class="mt-6 space-y-4">
+              <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="text-xs text-slate-400">Scope</div>
+                <div class="mt-1 font-medium">Landing page + brand kit</div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                  <div class="text-xs text-slate-400">Timeline</div>
+                  <div class="mt-1 font-medium">10 days</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                  <div class="text-xs text-slate-400">From</div>
+                  <div class="mt-1 font-medium">$6,500</div>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-gradient-to-r from-fuchsia-500/15 to-indigo-500/15 p-4">
+                <div class="text-xs text-slate-300">Includes</div>
+                <ul class="mt-2 space-y-1 text-sm text-slate-200">
+                  <li>• Strategy call + wireframes</li>
+                  <li>• Tailwind components</li>
+                  <li>• Vercel deployment</li>
+                </ul>
+              </div>
+              <a id="contact" href="mailto:hello@aurum.example" class="block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-slate-950 hover:bg-slate-100">Email hello@aurum.example</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <section id="services" class="relative mx-auto mt-20 max-w-6xl px-6">
+      <h2 class="text-2xl font-semibold">Services</h2>
+      <p class="mt-2 max-w-2xl text-slate-300">A small menu of high-leverage work. Fast, focused, and slightly obsessive.</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {services.map((s) => (
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div class="text-lg font-semibold">{s.title}</div>
+            <div class="mt-2 text-sm text-slate-300">{s.desc}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="work" class="relative mx-auto mt-20 max-w-6xl px-6">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-semibold">Selected work</h2>
+          <p class="mt-2 max-w-2xl text-slate-300">Fake clients, real vibes.</p>
+        </div>
+        <a href="#contact" class="hidden rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-100 hover:bg-white/10 md:inline-flex">Start a project</a>
+      </div>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {work.map((w) => (
+          <div class="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <div class="text-lg font-semibold">{w.name}</div>
+              <div class="h-2 w-2 rounded-full bg-fuchsia-400/80 opacity-0 transition group-hover:opacity-100"></div>
+            </div>
+            <div class="mt-2 text-sm text-slate-300">{w.tag}</div>
+            <div class="mt-6 h-24 rounded-xl bg-gradient-to-tr from-fuchsia-500/20 via-indigo-500/10 to-cyan-500/10"></div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="process" class="relative mx-auto mt-20 max-w-6xl px-6 pb-20">
+      <div class="rounded-3xl border border-white/10 bg-gradient-to-r from-white/5 to-white/0 p-8 backdrop-blur">
+        <h2 class="text-2xl font-semibold">Process</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          <div>
+            <div class="text-sm font-semibold">1. Define</div>
+            <div class="mt-2 text-sm text-slate-300">Goals, audience, constraints. We write the brief like an engineer.</div>
+          </div>
+          <div>
+            <div class="text-sm font-semibold">2. Design</div>
+            <div class="mt-2 text-sm text-slate-300">Fast iterations with tight feedback loops. No endless Figma tourism.</div>
+          </div>
+          <div>
+            <div class="text-sm font-semibold">3. Ship</div>
+            <div class="mt-2 text-sm text-slate-300">Astro + Vercel + Cloudflare DNS. Done means deployed.</div>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm text-slate-300">© {year} Aurum Studio. This is a demo site.</div>
+          <div class="flex gap-3 text-sm">
+            <a class="text-slate-300 hover:text-white" href="#">Privacy</a>
+            <a class="text-slate-300 hover:text-white" href="#">Terms</a>
+            <a class="text-slate-300 hover:text-white" href="#">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
